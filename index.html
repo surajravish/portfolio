@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Suraj Kumar | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root {
+      --bg: #050514;
+      --bg-alt: #0b0b25;
+      --card: #11112c;
+      --accent: #c43cff;
+      --accent-soft: rgba(196, 60, 255, 0.18);
+      --text: #f6f4ff;
+      --muted: #a7a5c6;
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f2ff;
+      --bg-alt: #ffffff;
+      --card: #ffffff;
+      --accent: #7a2cff;
+      --accent-soft: rgba(122, 44, 255, 0.12);
+      --text: #1a1633;
+      --muted: #5b5677;
+      --border-soft: rgba(0, 0, 0, 0.06);
+      --shadow-soft: 0 16px 40px rgba(53, 47, 93, 0.16);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family:"Poppins",sans-serif;
+      background: radial-gradient(circle at top left,#3b1d63,transparent 55%),
+                  radial-gradient(circle at bottom right,#161a4e,transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+
+    .gradient-overlay{
+      position:fixed; inset:-40%;
+      background:conic-gradient(from 120deg,rgba(196,60,255,0.2),transparent,rgba(18,194,233,0.2),transparent);
+      mix-blend-mode:screen; opacity:0.35; pointer-events:none;
+      filter:blur(80px); animation:spin 35s linear infinite; z-index:-1;
+    }
+    @keyframes spin{to{transform:rotate(360deg);}}
+
+    .container{width:min(1120px,100%);padding:0 1.5rem;margin:0 auto;}
+
+    header{position:sticky;top:0;z-index:50;backdrop-filter:blur(20px);
+      background:linear-gradient(to bottom,rgba(5,5,20,0.95),rgba(5,5,20,0.4));
+      border-bottom:1px solid var(--border-soft);}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:0.9rem 0;transition:padding .25s ease;}
+    header.scrolled .nav{padding:0.5rem 0;}
+
+    .logo{display:flex;align-items:center;gap:0.5rem;font-weight:700;letter-spacing:.03em;}
+    .logo-icon{width:32px;height:32px;border-radius:999px;
+      background:radial-gradient(circle at 20% 20%,#fff,#c43cff);
+      display:inline-flex;align-items:center;justify-content:center;
+      color:#0b0615;font-size:1.1rem;box-shadow:0 0 0 4px var(--accent-soft);}
+
+    .nav-links{display:flex;gap:1.5rem;align-items:center;}
+    .nav-links a{font-size:.95rem;color:var(--muted);text-decoration:none;position:relative;
+      padding-bottom:.2rem;transition:color .2s ease;}
+    .nav-links a::after{
+      content:"";position:absolute;left:0;bottom:0;width:0;height:2px;
+      background:linear-gradient(90deg,#ff4ecd,#7c3bff);border-radius:999px;
+      transition:width .25s ease;}
+    .nav-links a:hover,
+    .nav-links a.active{color:var(--text);}
+    .nav-links a:hover::after,
+    .nav-links a.active::after{width:100%;}
+
+    .nav-cta{display:flex;align-items:center;gap:.75rem;}
+
+    .btn-outline{
+      border-radius:999px;border:1px solid var(--border-soft);
+      padding:.45rem .95rem;font-size:.85rem;background:rgba(0,0,0,0.1);
+      color:var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;
+      transition:background .2s ease,transform .15s ease,box-shadow .2s ease;}
+    .btn-outline:hover{background:var(--accent-soft);transform:translateY(-1px);box-shadow:var(--shadow-soft);}
+
+    .theme-toggle{border-radius:999px;border:1px solid var(--border-soft);background:rgba(0,0,0,0.1);
+      width:38px;height:24px;position:relative;cursor:pointer;display:inline-flex;align-items:center;padding:2px;}
+    .theme-toggle-thumb{
+      width:18px;height:18px;border-radius:999px;background:linear-gradient(135deg,#fff,#ffe7ff);
+      transform:translateX(0);transition:transform .25s ease;display:flex;align-items:center;justify-content:center;
+      font-size:.65rem;color:#7a2cff;}
+    [data-theme="light"] .theme-toggle-thumb{transform:translateX(12px);}
+
+    .nav-toggle{display:none;font-size:1.35rem;cursor:pointer;}
+
+    @media (max-width:768px){
+      .nav-links{
+        position:fixed;inset:64px 1.5rem auto;
+        flex-direction:column;align-items:flex-start;background:var(--card);
+        border-radius:16px;padding:1rem 1rem 1.25rem;box-shadow:var(--shadow-soft);
+        transform-origin:top;transform:scaleY(.7);opacity:0;pointer-events:none;transition:.22s ease;}
+      .nav-links.open{opacity:1;pointer-events:auto;transform:scaleY(1);}
+      .nav-cta{display:none;}
+      .nav-toggle{display:inline-flex;}
+    }
+
+    main{padding-bottom:4rem;}
+    section{padding:4.5rem 0;}
+    @media (max-width:640px){section{padding:3.5rem 0;}}
+
+    .section-heading{text-align:center;margin-bottom:2.5rem;}
+    .section-heading h2{font-size:clamp(1.9rem,2.4vw,2.4rem);margin-bottom:.3rem;}
+    .section-heading p{color:var(--muted);font-size:.98rem;}
+
+    .hero{
+      display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.3fr);
+      gap:3rem;align-items:center;padding-top:3rem;}
+    @media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:2rem;}}
+
+    .hero-intro span{color:var(--muted);font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;}
+    .hero-title{font-size:clamp(2.4rem,4vw,3.2rem);margin:.2rem 0 .4rem;}
+    .hero-title span{color:var(--accent);}
+    .hero-role{font-size:1.35rem;margin-bottom:.9rem;}
+    .hero-role .typing{color:var(--accent);}
+    .hero p{color:var(--muted);max-width:40rem;margin-bottom:1.5rem;}
+
+    .hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;margin-bottom:1.8rem;}
+
+    .btn-primary{
+      border-radius:999px;padding:.8rem 1.6rem;border:none;cursor:pointer;
+      background-image:linear-gradient(120deg,#ff4ecd,#7c3bff);
+      color:#fff;font-weight:600;font-size:.95rem;box-shadow:0 10px 32px rgba(124,59,255,.55);
+      transform:translateY(0);transition:transform .18s ease,box-shadow .18s ease;}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(124,59,255,.65);}
+
+    .social-links{display:flex;align-items:center;gap:.7rem;font-size:1.05rem;}
+    .social-links a{
+      width:36px;height:36px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;
+      border:1px solid var(--border-soft);background:rgba(0,0,0,0.1);color:var(--muted);text-decoration:none;
+      transition:background .2s ease,transform .18s ease,color .2s ease,box-shadow .2s ease;}
+    .social-links a:hover{background:var(--accent-soft);color:var(--text);transform:translateY(-2px);box-shadow:var(--shadow-soft);}
+
+    .hero-meta{display:flex;gap:1.2rem;margin-top:.25rem;}
+    .hero-meta-item{font-size:.85rem;color:var(--muted);}
+    .hero-meta-item strong{display:block;color:var(--text);font-size:.9rem;}
+
+    .hero-image-wrapper{position:relative;justify-self:center;}
+    .hero-orbit{position:absolute;inset:-10%;border-radius:999px;border:1px dashed rgba(196,60,255,.65);
+      opacity:.5;animation:orbit 14s linear infinite;}
+    @keyframes orbit{to{transform:rotate(360deg);}}
+
+    .hero-image-card{position:relative;border-radius:999px;padding:6px;
+      background:radial-gradient(circle at 20% 0,#ff4ecd,transparent 45%),
+                 radial-gradient(circle at 80% 100%,#7c3bff,transparent 45%),
+                 var(--bg-alt);
+      box-shadow:0 24px 55px rgba(0,0,0,.9);}
+    .hero-image-inner{border-radius:inherit;overflow:hidden;border:1px solid rgba(255,255,255,.12);
+      max-width:260px;max-height:260px;}
+    .hero-image-inner img{width:100%;height:100%;object-fit:cover;display:block;
+      transform:scale(1.02);transition:transform .6s ease;}
+    .hero-image-card:hover img{transform:scale(1.06);}
+    .hero-chip{
+      position:absolute;left:-16px;bottom:14px;padding:.35rem .75rem;border-radius:999px;
+      background:rgba(8,8,24,.95);border:1px solid var(--border-soft);font-size:.78rem;
+      display:flex;align-items:center;gap:.5rem;}
+    .hero-chip-dot{width:8px;height:8px;border-radius:999px;background:#4ade80;
+      box-shadow:0 0 0 4px rgba(74,222,128,.3);}
+
+    .card{
+      background:linear-gradient(135deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+      border-radius:20px;border:1px solid var(--border-soft);box-shadow:var(--shadow-soft);
+      padding:1.5rem 1.6rem;}
+    .pill{
+      display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .65rem;
+      background:var(--accent-soft);border-radius:999px;font-size:.8rem;color:var(--accent);}
+
+    .skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;}
+    @media (max-width:900px){.skills-grid{grid-template-columns:1fr;}}
+    .skills-category h3{margin-bottom:.6rem;}
+    .chip-group{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem;}
+    .chip{
+      padding:.3rem .7rem;border-radius:999px;font-size:.82rem;
+      background:rgba(8,8,24,.7);border:1px solid rgba(255,255,255,.06);color:var(--muted);
+      display:inline-flex;align-items:center;gap:.35rem;
+      transition:transform .15s ease,background .15s ease,box-shadow .15s ease;}
+    .chip i{font-size:.8rem;color:var(--accent);}
+    .chip:hover{transform:translateY(-2px);background:var(--accent-soft);
+      color:var(--text);box-shadow:0 12px 24px rgba(0,0,0,.4);}
+
+    .timeline{position:relative;margin-top:.5rem;padding-left:1.5rem;}
+    .timeline::before{
+      content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;
+      background:linear-gradient(to bottom,#ff4ecd,#7c3bff);opacity:.65;}
+    .timeline-item{position:relative;margin-bottom:1.5rem;}
+    .timeline-item:last-child{margin-bottom:0;}
+    .timeline-badge{
+      position:absolute;left:-1px;top:4px;width:14px;height:14px;border-radius:999px;
+      background:#050514;border:2px solid #ff4ecd;box-shadow:0 0 0 4px rgba(255,78,205,.28);}
+    .timeline-content{padding:.2rem 0 .1rem 1.7rem;}
+    .timeline-title{font-weight:600;font-size:.98rem;}
+    .timeline-subtitle{color:var(--muted);font-size:.86rem;margin-bottom:.25rem;}
+    .timeline-meta{font-size:.78rem;color:var(--muted);margin-bottom:.45rem;}
+    .timeline-content p{font-size:.9rem;color:var(--muted);}
+
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;}
+    .project-card{position:relative;overflow:hidden;}
+    .project-card h3{margin-bottom:.35rem;}
+    .project-meta{font-size:.8rem;color:var(--muted);margin-bottom:.4rem;}
+    .badge-stack{
+      font-size:.75rem;padding:.2rem .55rem;border-radius:999px;border:1px solid rgba(255,255,255,.12);
+      color:var(--muted);display:inline-flex;align-items:center;gap:.3rem;}
+    .project-card p{font-size:.87rem;color:var(--muted);margin:.6rem 0;}
+    .project-actions{display:flex;gap:.7rem;margin-top:.3rem;}
+    .btn-ghost{
+      border-radius:999px;border:1px solid var(--border-soft);
+      padding:.4rem .9rem;font-size:.8rem;background:rgba(0,0,0,.2);color:var(--muted);
+      display:inline-flex;align-items:center;gap:.4rem;cursor:pointer;text-decoration:none;
+      transition:background .15s ease,color .15s ease,transform .15s ease,box-shadow .15s ease;}
+    .btn-ghost:hover{background:var(--accent-soft);color:var(--text);box-shadow:var(--shadow-soft);transform:translateY(-1px);}
+    .project-shine{
+      position:absolute;inset:0;background:radial-gradient(circle at 0% 0%,rgba(255,255,255,.16),transparent 50%);
+      mix-blend-mode:screen;pointer-events:none;transform:translateX(-40%);opacity:0;
+      transition:transform .4s ease,opacity .4s ease;}
+    .project-card:hover .project-shine{transform:translateX(0);opacity:1;}
+
+    .contact-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr);gap:2rem;}
+    @media (max-width:900px){.contact-layout{grid-template-columns:1fr;}}
+    .contact-highlight{display:flex;flex-direction:column;gap:1.2rem;justify-content:center;}
+    .contact-highlight p{color:var(--muted);font-size:.95rem;}
+    .contact-point{display:flex;align-items:flex-start;gap:.8rem;font-size:.9rem;color:var(--muted);}
+    .contact-point i{
+      width:32px;height:32px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;
+      background:var(--accent-soft);color:var(--accent);}
+
+    form{display:grid;gap:.7rem;}
+    .field{display:flex;flex-direction:column;gap:.25rem;font-size:.86rem;color:var(--muted);}
+    input,textarea{
+      border-radius:12px;border:1px solid var(--border-soft);
+      padding:.65rem .8rem;background:rgba(8,8,24,.9);color:var(--text);
+      font:inherit;resize:vertical;min-height:44px;outline:none;
+      transition:border .18s ease,box-shadow .18s ease,background .18s ease;}
+    [data-theme="light"] input,[data-theme="light"] textarea{background:#f8f7ff;}
+    input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 1px rgba(196,60,255,.45);}
+
+    .form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;}
+    @media (max-width:640px){.form-row{grid-template-columns:1fr;}}
+    .form-message{font-size:.86rem;min-height:1.1rem;margin-top:.2rem;}
+    .form-message.success{color:#4ade80;}
+    .form-message.error{color:#fb7185;}
+
+    footer{border-top:1px solid var(--border-soft);padding:2rem 0 2.2rem;font-size:.85rem;color:var(--muted);}
+    .footer-inner{text-align:center;display:grid;gap:.6rem;place-items:center;}
+    .footer-links{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;font-size:.88rem;}
+    .footer-links a{color:var(--muted);text-decoration:none;transition:color .18s ease;}
+    .footer-links a:hover{color:var(--accent);}
+
+    .back-to-top{
+      position:fixed;right:1.7rem;bottom:1.7rem;width:40px;height:40px;border-radius:999px;border:none;
+      background:radial-gradient(circle at 20% 0,#ff4ecd,#7c3bff);color:#fff;
+      display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+      box-shadow:0 18px 40px rgba(0,0,0,.75);opacity:0;pointer-events:none;transform:translateY(12px);
+      transition:opacity .2s ease,transform .2s ease;z-index:40;}
+    .back-to-top.visible{opacity:1;pointer-events:auto;transform:translateY(0);}
+
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .45s ease-out,transform .45s ease-out;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+  </style>
+</head>
+<body>
+  <div class="gradient-overlay"></div>
+
+  <header id="top">
+    <div class="container nav">
+      <div class="logo">
+        <span class="logo-icon">S</span>
+        <span>Suraj Kumar</span>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-cta">
+        <button class="btn-outline" id="resumeBtn">
+          <i class="fa-regular fa-file-lines"></i>
+          Resume
+        </button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <div class="theme-toggle-thumb">
+            <i class="fa-regular fa-moon"></i>
+          </div>
+        </button>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="container hero" id="about">
+      <div class="hero-left reveal">
+        <div class="hero-intro"><span>Hi, I am</span></div>
+        <h1 class="hero-title">Suraj <span>Kumar</span></h1>
+        <div class="hero-role">
+          I am a <span class="typing" id="typing"></span>
+        </div>
+        <p>
+          Passionate developer focused on building fast, secure, and delightful
+          web experiences. I enjoy solving complex problems and turning ideas
+          into real-world products with clean, scalable code.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-primary" id="contactBtn">
+            <i class="fa-regular fa-paper-plane"></i>
+            Contact Me
+          </button>
+          <div class="social-links">
+            <a href="#" target="_blank" aria-label="GitHub">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="#" target="_blank" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:your_email@example.com" aria-label="Mail">
+              <i class="fa-regular fa-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <strong>1+ Years</strong>
+            Experience
+          </div>
+          <div class="hero-meta-item">
+            <strong>MERN, JS, Node</strong>
+            Tech Stack
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image-wrapper reveal">
+        <div class="hero-orbit"></div>
+        <div class="hero-image-card">
+          <div class="hero-image-inner">
+            <img src="https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=600"
+                 alt="Suraj Kumar portrait" />
+          </div>
+          <div class="hero-chip">
+            <span class="hero-chip-dot"></span>
+            <span>Open to opportunities</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>Skills</h2>
+          <p>Technologies I work with to build complete solutions.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card skills-category reveal">
+            <span class="pill"><i class="fa-solid fa-server"></i> Backend</span>
+            <h3>MERN & APIs</h3>
+            <p>Designing robust backends with secure and scalable architectures.</p>
+            <div class="chip-group">
+              <span class="chip"><i class="fa-brands fa-node-js"></i>Node.js</span>
+              <span class="chip"><i class="fa-solid fa-cubes"></i>Express.js</span>
+              <span class="chip"><i class="fa-solid fa-database"></i>MongoDB</span>
+              <span class="chip"><i class="fa-solid fa-key"></i>JWT / Auth</span>
+              <span class="chip"><i class="fa-solid fa-bolt"></i>Redis Caching</span>
+            </div>
+          </div>
+
+          <div class="card skills-category reveal">
+            <span class="pill"><i class="fa-solid fa-code"></i> Frontend</span>
+            <h3>Modern UI</h3>
+            <p>Responsive, accessible, and animated user interfaces.</p>
+            <div class="chip-group">
+              <span class="chip"><i class="fa-brands fa-react"></i>React.js</span>
+              <span class="chip"><i class="fa-brands fa-js"></i>JavaScript</span>
+              <span class="chip"><i class="fa-brands fa-html5"></i>HTML5</span>
+              <span class="chip"><i class="fa-brands fa-css3-alt"></i>CSS3</span>
+              <span class="chip"><i class="fa-brands fa-bootstrap"></i>Bootstrap</span>
+            </div>
+          </div>
+
+          <div class="card skills-category reveal">
+            <span class="pill"><i class="fa-solid fa-cloud-arrow-up"></i> Tools</span>
+            <h3>Dev Tools</h3>
+            <p>Everything needed for building, testing and shipping.</p>
+            <div class="chip-group">
+              <span class="chip"><i class="fa-brands fa-git-alt"></i>Git & GitHub</span>
+              <span class="chip"><i class="fa-solid fa-terminal"></i>CLI / Linux</span>
+              <span class="chip"><i class="fa-solid fa-code-branch"></i>VS Code</span>
+              <span class="chip"><i class="fa-solid fa-bug"></i>Debugging</span>
+            </div>
+          </div>
+
+          <div class="card skills-category reveal">
+            <span class="pill"><i class="fa-solid fa-users"></i> Soft Skills</span>
+            <h3>Collaboration</h3>
+            <p>Working closely with teams & stakeholders to ship the right product.</p>
+            <div class="chip-group">
+              <span class="chip"><i class="fa-solid fa-comments"></i>Communication</span>
+              <span class="chip"><i class="fa-solid fa-lightbulb"></i>Problem Solving</span>
+              <span class="chip"><i class="fa-solid fa-clock"></i>Time Management</span>
+              <span class="chip"><i class="fa-solid fa-people-group"></i>Team Player</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>Experience</h2>
+          <p>Professional journey and responsibilities.</p>
+        </div>
+
+        <div class="card reveal">
+          <span class="pill"><i class="fa-solid fa-briefcase"></i> Latest Role</span>
+          <h3 style="margin:0.6rem 0 0.2rem;">Developer @ NEZE</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">
+            Working on server-based full-stack MERN applications with performance-optimized backends.
+          </p>
+
+          <div class="timeline" style="margin-top:1.2rem;">
+            <div class="timeline-item">
+              <div class="timeline-badge"></div>
+              <div class="timeline-content">
+                <div class="timeline-title">MERN Developer</div>
+                <div class="timeline-subtitle">Local Server Application</div>
+                <div class="timeline-meta">2024 – Present</div>
+                <p>
+                  Built RESTful APIs with Node.js & Express, integrated Redis for caching,
+                  handled authentication & authorization and created dynamic React frontends.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>Projects</h2>
+          <p>A few things I have built recently.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="card project-card reveal">
+            <div class="project-shine"></div>
+            <span class="badge-stack"><i class="fa-solid fa-cart-shopping"></i>E-Commerce · MERN</span>
+            <h3>E-commerce Web Application</h3>
+            <div class="project-meta">React · Node · Express · MongoDB · Redis · JWT</div>
+            <p>
+              Full-stack e-commerce platform with secure authentication, product listing,
+              cart, and order management. Redis caching used to optimize heavy product APIs.
+            </p>
+            <div class="project-actions">
+              <a href="#" class="btn-ghost">
+                <i class="fa-solid fa-up-right-from-square"></i> Live Demo
+              </a>
+              <a href="#" class="btn-ghost">
+                <i class="fa-brands fa-github"></i> Source
+              </a>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <div class="project-shine"></div>
+            <span class="badge-stack"><i class="fa-solid fa-shield-halved"></i>Auth System</span>
+            <h3>Secure Auth Service</h3>
+            <div class="project-meta">Node · MongoDB · JWT · BCrypt</div>
+            <p>
+              Modular authentication microservice with email verification, role-based access
+              control and refresh token rotation for secure session management.
+            </p>
+            <div class="project-actions">
+              <a href="#" class="btn-ghost">
+                <i class="fa-solid fa-book"></i> Docs
+              </a>
+              <a href="#" class="btn-ghost">
+                <i class="fa-brands fa-github"></i> Source
+              </a>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <div class="project-shine"></div>
+            <span class="badge-stack"><i class="fa-solid fa-chart-line"></i>Dashboard</span>
+            <h3>Admin Analytics Dashboard</h3>
+            <div class="project-meta">React · Charting · REST APIs</div>
+            <p>
+              Responsive dashboard for tracking sales, orders and users with real-time
+              charts, filters and light/dark theme support.
+            </p>
+            <div class="project-actions">
+              <a href="#" class="btn-ghost">
+                <i class="fa-solid fa-up-right-from-square"></i> Preview
+              </a>
+              <a href="#" class="btn-ghost">
+                <i class="fa-brands fa-github"></i> Source
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>Education</h2>
+          <p>Academic background & qualifications.</p>
+        </div>
+
+        <div class="card reveal">
+          <span class="pill"><i class="fa-solid fa-graduation-cap"></i> Degree</span>
+          <div class="timeline" style="margin-top:1rem;">
+            <div class="timeline-item">
+              <div class="timeline-badge"></div>
+              <div class="timeline-content">
+                <div class="timeline-title">Bhopal Institute of Technology & Science</div>
+                <div class="timeline-subtitle">Bachelor of Computer Science</div>
+                <div class="timeline-meta">Aug 2023 – May 2025</div>
+                <p>
+                  Studied core CS subjects including Data Structures, Algorithms, DBMS,
+                  Operating Systems and Web Technologies while building practical projects.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>Contact</h2>
+          <p>Feel free to reach out for any opportunity or collaboration.</p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-highlight reveal">
+            <h3>Let’s build something great together 🚀</h3>
+            <p>
+              Whether you have a project idea, a job opportunity, or just want to
+              say hello, my inbox is always open. Share a few details and I’ll get
+              back to you as soon as possible.
+            </p>
+
+            <div class="contact-point">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <strong>Location</strong><br />
+                Delhi, India
+              </div>
+            </div>
+
+            <div class="contact-point">
+              <i class="fa-regular fa-envelope"></i>
+              <div>
+                <strong>Email</strong><br />
+                your_email@example.com
+              </div>
+            </div>
+
+            <div class="contact-point">
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <strong>Phone</strong><br />
+                +91 9999999999
+              </div>
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <span class="pill"><i class="fa-regular fa-paper-plane"></i> Email Me</span>
+            <form id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="name">Your Name</label>
+                  <input type="text" id="name" placeholder="Suraj Kumar" required />
+                </div>
+                <div class="field">
+                  <label for="email">Your Email</label>
+                  <input type="email" id="email" placeholder="you@example.com" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" placeholder="Let’s collaborate on a project…" required />
+              </div>
+
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" rows="4" placeholder="Share a short message…" required></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary">
+                <i class="fa-regular fa-paper-plane"></i>
+                Send Message
+              </button>
+              <div class="form-message" id="formMessage"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Suraj Kumar</strong></div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        © <span id="year"></span> Suraj Kumar. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script>
+    // Typing effect
+    const roles = [
+      "Backend Developer",
+      "MERN Stack Developer",
+      "Full-Stack Web Developer"
+    ];
+    const typingEl = document.getElementById("typing");
+    let roleIndex = 0, charIndex = 0, deleting = false;
+    function typeLoop() {
+      const current = roles[roleIndex];
+      if (!deleting) {
+        typingEl.textContent = current.slice(0, charIndex++);
+        if (charIndex > current.length + 8) deleting = true;
+      } else {
+        typingEl.textContent = current.slice(0, charIndex--);
+        if (charIndex === 0) { deleting = false; roleIndex = (roleIndex + 1) % roles.length; }
+      }
+      setTimeout(typeLoop, deleting ? 60 : 120);
+    }
+    typeLoop();
+
+    // Smooth scroll
+    function smoothScrollTo(hash) {
+      const target = document.querySelector(hash);
+      if (target) {
+        const top = target.offsetTop - 80;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        const href = link.getAttribute("href");
+        smoothScrollTo(href);
+        navLinks.classList.remove("open");
+      });
+    });
+    const contactBtn = document.getElementById("contactBtn");
+    contactBtn.addEventListener("click", () => smoothScrollTo("#contact"));
+
+    // Resume open (resume.pdf same folder me rakho)
+    const resumeBtn = document.getElementById("resumeBtn");
+    resumeBtn.addEventListener("click", () => {
+      window.open("resume.pdf", "_blank");
+    });
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Back to top, header, active nav
+    const backToTop = document.getElementById("backToTop");
+    const header = document.querySelector("header");
+    const sections = document.querySelectorAll("main section[id]");
+    const navLinks = document.getElementById("navLinks");
+
+    window.addEventListener("scroll", () => {
+      const scrollY = window.scrollY;
+      if (scrollY > 40) header.classList.add("scrolled");
+      else header.classList.remove("scrolled");
+
+      if (scrollY > 400) backToTop.classList.add("visible");
+      else backToTop.classList.remove("visible");
+
+      sections.forEach(section => {
+        const offsetTop = section.offsetTop;
+        const height = section.offsetHeight;
+        const id = section.id;
+        if (scrollY >= offsetTop - 90 && scrollY < offsetTop + height - 90) {
+          document.querySelectorAll(".nav-links a").forEach(a => a.classList.remove("active"));
+          const current = document.querySelector('.nav-links a[href="#' + id + '"]');
+          if (current) current.classList.add("active");
+        }
+      });
+    });
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const storedTheme = localStorage.getItem("theme");
+    if (storedTheme === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "light" ? "dark" : "light";
+      if (next === "light") document.documentElement.setAttribute("data-theme", "light");
+      else document.documentElement.removeAttribute("data-theme");
+      localStorage.setItem("theme", next);
+    });
+
+    // Contact form -> backend email
+    const contactForm = document.getElementById("contactForm");
+    const formMessage = document.getElementById("formMessage");
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const subject = document.getElementById("subject").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !subject || !message) {
+        formMessage.textContent = "Please fill all the fields.";
+        formMessage.className = "form-message error";
+        return;
+      }
+
+      formMessage.textContent = "Sending message...";
+      formMessage.className = "form-message";
+
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, subject, message }),
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "Unknown error");
+
+        formMessage.textContent =
+          "Thank you for reaching out! Email has been sent to both of us.";
+        formMessage.className = "form-message success";
+        contactForm.reset();
+      } catch (err) {
+        console.error(err);
+        formMessage.textContent =
+          "Failed to send message. Please try again later.";
+        formMessage.className = "form-message error";
+      }
+    });
+
+    // Mobile nav
+    const navToggle = document.getElementById("navToggle");
+    navToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+  </script>
+</body>
+</html>
